@@ -1,0 +1,409 @@
+/* ---------- colors (change them here in one place) ---------- */
+:root {
+    --navy: #0f2a4a;
+    --blue: #2563eb;
+    --teal: #0d9488;
+    --amber: #d97706;
+    --red: #dc2626;
+    --purple: #7c3aed;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --border: #e2e8f0;
+}
+
+/* ---------- basic page ---------- */
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 70px;   /* keeps headings below the navbar */
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+}
+
+/* ---------- navigation bar ---------- */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: var(--navy);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+.nav-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+    height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand {
+    color: white;
+    font-weight: bold;
+    font-size: 18px;
+}
+
+.nav-links a {
+    color: #cbd5e1;
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 14px;
+}
+
+.nav-links a:hover {
+    color: white;
+}
+
+/* ---------- hero (title area) ---------- */
+.hero {
+    background: linear-gradient(135deg, #0f2a4a, #1d4ed8);
+    color: white;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.hero h1 {
+    margin: 0 0 10px 0;
+    font-size: 32px;
+}
+
+.hero p {
+    margin: 0;
+    color: #bfdbfe;
+    font-size: 16px;
+}
+
+/* ---------- main area ---------- */
+main {
+    max-width: 1100px;
+    margin: 25px auto;
+    padding: 0 20px;
+}
+
+section {
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px;
+    margin-bottom: 24px;
+    box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+}
+
+section h2 {
+    margin: 0 0 18px 0;
+    font-size: 20px;
+    color: var(--navy);
+}
+
+/* ---------- how to use box ---------- */
+.help {
+    background-color: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-left: 5px solid var(--blue);
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin-bottom: 24px;
+    color: #1e3a8a;
+    font-size: 14px;
+}
+
+.help ol {
+    margin: 8px 0 0 0;
+    padding-left: 20px;
+}
+
+/* ---------- memory cards ---------- */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 14px;
+}
+
+.card {
+    background-color: #f8fafc;
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--blue);
+    border-radius: 8px;
+    padding: 14px;
+    text-align: center;
+}
+
+.card:nth-child(1) { border-top-color: var(--blue); }
+.card:nth-child(2) { border-top-color: var(--amber); }
+.card:nth-child(3) { border-top-color: var(--teal); }
+.card:nth-child(4) { border-top-color: var(--purple); }
+.card:nth-child(5) { border-top-color: var(--muted); }
+
+.card h3 {
+    margin: 0 0 6px 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.card p {
+    margin: 0;
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--navy);
+}
+
+/* ---------- usage bar (spans the full width of the grid) ---------- */
+.bar {
+    grid-column: 1 / -1;
+    height: 20px;
+    background-color: #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 6px;
+}
+
+.bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--teal), var(--blue));
+    border-radius: 10px;
+}
+
+.bar-text {
+    grid-column: 1 / -1;
+    margin: 0;
+    font-size: 14px;
+    color: var(--muted);
+    text-align: right;
+}
+
+/* ---------- forms and tools ---------- */
+.forms,
+.tools {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+}
+
+.form-box,
+.tool-box {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+    background-color: #fcfdff;
+}
+
+.form-box h3,
+.tool-box h3 {
+    margin: 0 0 4px 0;
+    font-size: 17px;
+    color: var(--navy);
+}
+
+.hint {
+    margin: 0 0 14px 0;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: #334155;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+    background-color: white;
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+/* ---------- buttons ---------- */
+button {
+    width: 100%;
+    background-color: var(--blue);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 11px 16px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+button:hover {
+    background-color: #1d4ed8;
+}
+
+button.green {
+    background-color: var(--teal);
+}
+
+button.green:hover {
+    background-color: #0f766e;
+}
+
+button.orange {
+    background-color: var(--amber);
+}
+
+button.orange:hover {
+    background-color: #b45309;
+}
+
+/* ---------- message and report boxes ---------- */
+.message {
+    padding: 13px 18px;
+    border-radius: 8px;
+    margin-bottom: 24px;
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.message.success {
+    background-color: #ecfdf5;
+    border: 1px solid #6ee7b7;
+    border-left: 5px solid var(--teal);
+    color: #065f46;
+}
+
+.message.error {
+    background-color: #fef2f2;
+    border: 1px solid #fca5a5;
+    border-left: 5px solid var(--red);
+    color: #991b1b;
+}
+
+.report {
+    background-color: #fffbeb;
+    border: 1px solid #fcd34d;
+    border-left: 5px solid var(--amber);
+    border-radius: 10px;
+    padding: 18px 22px;
+    margin-bottom: 24px;
+}
+
+.report h3 {
+    margin: 0 0 10px 0;
+    color: #92400e;
+}
+
+.report p {
+    margin: 0 0 8px 0;
+}
+
+.report ul {
+    margin: 8px 0 0 0;
+    padding-left: 20px;
+}
+
+.report li {
+    margin-bottom: 6px;
+}
+
+/* ---------- objects table ---------- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 15px;
+}
+
+th {
+    background-color: var(--navy);
+    color: white;
+    text-align: left;
+    padding: 12px;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+th:first-child {
+    border-top-left-radius: 6px;
+}
+
+th:last-child {
+    border-top-right-radius: 6px;
+}
+
+td {
+    padding: 12px;
+    border-bottom: 1px solid var(--border);
+}
+
+tr:nth-child(even) td {
+    background-color: #f8fafc;
+}
+
+tr:hover td {
+    background-color: #eff6ff;
+}
+
+/* status text with a colored dot */
+td.active,
+td.unused {
+    font-weight: bold;
+}
+
+td.active {
+    color: var(--teal);
+}
+
+td.unused {
+    color: var(--red);
+}
+
+td.active::before,
+td.unused::before {
+    content: "\25CF  ";
+}
+
+.empty {
+    text-align: center;
+    padding: 25px;
+    color: var(--muted);
+    background-color: #f8fafc;
+    border: 1px dashed #cbd5e1;
+    border-radius: 8px;
+}
+
+/* ---------- footer ---------- */
+footer {
+    text-align: center;
+    padding: 20px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* ---------- small screens ---------- */
+@media (max-width: 600px) {
+    .nav-links {
+        display: none;
+    }
+    .hero h1 {
+        font-size: 24px;
+    }
+}

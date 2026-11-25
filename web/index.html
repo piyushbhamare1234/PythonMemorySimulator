@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Memory Management Simulator</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="nav-inner">
+        <span class="brand">Memory Simulator</span>
+        <div class="nav-links">
+            <a href="#usage">Memory</a>
+            <a href="#operations">Objects</a>
+            <a href="#tools">Tools</a>
+            <a href="#all-objects">Object List</a>
+        </div>
+    </div>
+</nav>
+
+<header class="hero">
+    <h1>Python Memory Management Simulator</h1>
+    <p>See how reference counting, garbage collection and leak detection work.</p>
+</header>
+
+<main>
+
+{{MESSAGE}}
+
+<section id="usage">
+    <h2>Memory Usage</h2>
+    <div class="cards">{{MEMORY_CARDS}}</div>
+</section>
+
+<section id="operations">
+    <h2>Object Operations</h2>
+    <div class="forms">
+        <form method="post" action="/create" class="form-box">
+            <h3>Create Object</h3>
+            <p class="hint">Makes a new object with reference count 1.</p>
+            <label>Object name</label>
+            <input type="text" name="name" placeholder="e.g. list_data" required>
+            <label>Memory size (KB)</label>
+            <input type="number" name="size" placeholder="e.g. 100" min="1" required>
+            <button type="submit">Create Object</button>
+        </form>
+
+        <form method="post" action="/add" class="form-box">
+            <h3>Add Reference</h3>
+            <p class="hint">Increases the reference count by 1.</p>
+            <label>Object ID</label>
+            <input type="number" name="id" placeholder="e.g. 1" min="1" required>
+            <button type="submit" class="green">Add Reference</button>
+        </form>
+
+        <form method="post" action="/remove" class="form-box">
+            <h3>Remove Reference</h3>
+            <p class="hint">Decreases the count. At 0 the object is UNUSED.</p>
+            <label>Object ID</label>
+            <input type="number" name="id" placeholder="e.g. 1" min="1" required>
+            <button type="submit" class="orange">Remove Reference</button>
+        </form>
+    </div>
+</section>
+
+<section id="tools">
+    <h2>Tools</h2>
+    <div class="tools">
+        <form method="post" action="/gc" class="tool-box">
+            <h3>Garbage Collector</h3>
+            <p class="hint">Removes UNUSED objects and frees their memory.</p>
+            <button type="submit">Run Garbage Collector</button>
+        </form>
+
+        <form method="post" action="/leak" class="tool-box">
+            <h3>Leak Detector</h3>
+            <p class="hint">Finds suspicious objects that may cause leaks.</p>
+            <button type="submit" class="orange">Detect Memory Leak</button>
+        </form>
+
+        <form method="post" action="/report" class="tool-box">
+            <h3>Memory Report</h3>
+            <p class="hint">Shows a summary and saves it in the database.</p>
+            <button type="submit" class="green">Generate Report</button>
+        </form>
+    </div>
+</section>
+
+{{REPORT_BOX}}
+
+<section id="all-objects">
+    <h2>All Objects</h2>
+    {{OBJECTS_TABLE}}
+</section>
+
+</main>
+
+<footer>
+    <p>OOP Course Project | C++ Backend | SQLite Database | HTML and CSS Frontend</p>
+</footer>
+
+</body>
+</html>
